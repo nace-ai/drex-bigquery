@@ -28,7 +28,7 @@ SELECT
   id,
   drex.noul(body, 'Is the customer asking for a refund?', NULL, NULL) AS refund,
   drex.choice(body, 'Which team should handle this ticket?', JSON '["billing", "technical", "account"]', NULL) AS team,
-  drex.score(body, 'How urgent is this ticket?', JSON '["low", "medium", "high"]', 'drex-max') AS urgency
+  drex.score(body, 'How urgent is this ticket?', JSON '["low", "medium", "high"]', 'drex-latest') AS urgency
 FROM support.tickets;
 ```
 
@@ -53,8 +53,9 @@ Read a field of a `JSON` result with `JSON_VALUE(team.choice)` or `LAX_FLOAT64(u
   `EXTERNAL_OBJECT_TRANSFORM(TABLE <object table>, ['SIGNED_URL'])`. The function reads only
   `https://storage.googleapis.com/` URLs and sends the bytes; Drex never fetches a URL. NULL, an empty array, or a
   NULL in the array returns NULL and sends nothing.
-- **`model`**: NULL or `''` means `drex-v2.0`, or `drex-max` for `decide_image`. The name is checked against
-  `GET /v1/models`; only image models (`drex-max`, `drex-max-v1.1`) take images.
+- **`model`**: NULL or `''` means `drex-v2.0`, or `drex-max` for `decide_image`, both retired ids that Drex answers
+  with `drex-max-v1.2`; name `drex-latest` for text. The name is checked against `GET /v1/models`; only image models
+  (`drex-max`, `drex-max-v1.1`) take images.
 
 Every check on the questions, labels and model fails the query, whichever row holds the failing value.
 
