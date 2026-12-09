@@ -131,7 +131,8 @@ for the connection's service account.
 
 ## Configuration and behavior
 
-The model defaults to `drex-v2.0`, or `drex-max` for images. Every argument is required; use NULL for defaults.
+The model defaults to `drex-v2.0`, or `drex-max` for images, both retired ids that Drex answers with `drex-max-v1.2`;
+name `drex-latest` for text. Every argument is required; use NULL for defaults.
 The module defaults to one instance, one batch per instance and eight requests in flight per batch, with
 50 text rows or one image row per batch. Raising all three concurrency settings multiplies requests in flight.
 
