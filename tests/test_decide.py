@@ -93,11 +93,32 @@ def test_two_images_keep_their_order(call, mock, images, first):
     assert mock.decisions()[0]["image_colours"] == [i.removesuffix(".png") for i in images]
 
 
+@pytest.mark.parametrize(
+    ("model", "sent", "served"),
+    [
+        (None, "drex-max", "drex-max-v1.2"),
+        ("drex-latest", "drex-latest", "drex-max-v2"),
+        ("drex-max-v2", "drex-max-v2", "drex-max-v2"),
+        ("drex-max-v1.2", "drex-max-v1.2", "drex-max-v1.2"),
+    ],
+)
+def test_images_go_to_the_versions_production_serves(call, mock, model, sent, served):
+    # Production's registry since December 2026: drex-latest is an alias for drex-max-v2, and drex-max, the default,
+    # one for drex-max-v1.2
+    body, status = call("decide_image", [["", signed_url("red.png"), COLOUR, model]], scenario="current")
+    assert status == 200, body
+    assert body["replies"][0]["answers"]["which"]["choice"] == "red"
+    assert body["replies"][0]["model"] == served
+    (decision,) = mock.decisions()
+    assert (decision["model"], decision["served_model"], decision["image_count"]) == (sent, served, 1)
+
+
 def test_images_on_a_text_model_fail_the_query(call, mock):
     body, status = call("decide_image", [["", signed_url("red.png"), COLOUR, "drex-v2.0"]])
     assert status == 400
     assert (
-        body["errorMessage"] == "drex.decide_image: drex-v2.0 does not read images; use an image model such as drex-max"
+        body["errorMessage"]
+        == "drex.decide_image: drex-v2.0 does not read images; use an image model such as drex-latest"
     )
     assert mock.decisions() == []
 

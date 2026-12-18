@@ -41,8 +41,10 @@ MAX_BODY_BYTES = 4 * 1024 * 1024
 RETRYABLE_STATUSES = frozenset({408, 429, 500, 502, 503, 504, 529})
 
 #: The versions that read images. Drex's GET /v1/models has no image field, so the list is kept here; a listed model
-#: reads images when it is one of these or its alias_for names one. OpenRouter lists each model's modalities
-IMAGE_MODELS = frozenset({"drex-max", "drex-max-v1.1"})
+#: reads images when it is one of these or its alias_for names one. Drex answers drex-latest with drex-max-v2 and the
+#: retired ids, drex-max and drex-max-v1.1 included, with drex-max-v1.2; the older registry served drex-max and
+#: drex-max-v1.1 themselves. OpenRouter lists each model's modalities
+IMAGE_MODELS = frozenset({"drex-max", "drex-max-v1.1", "drex-max-v1.2", "drex-max-v2"})
 
 OPENROUTER_REFERER = "https://nace.ai"
 OPENROUTER_TITLE = "Drex integration for BigQuery"

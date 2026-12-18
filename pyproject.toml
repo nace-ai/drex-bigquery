@@ -1,6 +1,6 @@
 [project]
 name = "drex-bigquery"
-version = "0.1.0"
+version = "0.1.1"
 description = "Drex integration for BigQuery: remote functions backed by a Cloud Run function"
 readme = "README.md"
 license = "MIT"
