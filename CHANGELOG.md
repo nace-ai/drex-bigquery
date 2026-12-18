@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+- `decide_image` accepts `drex-max-v1.2` and `drex-max-v2`, and every id Drex's `GET /v1/models` lists as an alias
+  for one of them, as image models. Since Drex answers `drex-max` and `drex-max-v1.1` with `drex-max-v1.2` and
+  `drex-latest` with `drex-max-v2`, 0.1.0 refused every image call, the default `drex-max` included. The defaults
+  don't change.
+- The error for images on a model that doesn't read them suggests `drex-latest`.
+- The docs name `drex-latest` (`drex-max-v2`) as the image model to use, and the default `drex-v2.0` and `drex-max`
+  as retired ids answered by `drex-max-v1.2`.
+
 ## 0.1.0
 
 The first release.

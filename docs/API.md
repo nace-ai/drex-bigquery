@@ -54,8 +54,9 @@ Read a field of a `JSON` result with `JSON_VALUE(team.choice)` or `LAX_FLOAT64(u
   `https://storage.googleapis.com/` URLs and sends the bytes; Drex never fetches a URL. NULL, an empty array, or a
   NULL in the array returns NULL and sends nothing.
 - **`model`**: NULL or `''` means `drex-v2.0`, or `drex-max` for `decide_image`, both retired ids that Drex answers
-  with `drex-max-v1.2`; name `drex-latest` for text. The name is checked against `GET /v1/models`; only image models
-  (`drex-max`, `drex-max-v1.1`) take images.
+  with `drex-max-v1.2`; name `drex-latest` for text and images. The name is checked against `GET /v1/models`; only
+  image models take images: `drex-latest` (an alias for `drex-max-v2`), `drex-max-v2` and `drex-max-v1.2`. `drex-max`
+  and `drex-max-v1.1` are retired ids that Drex answers with `drex-max-v1.2`.
 
 Every check on the questions, labels and model fails the query, whichever row holds the failing value.
 

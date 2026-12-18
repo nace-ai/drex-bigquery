@@ -172,7 +172,9 @@ async def run_batch(
             for model in sorted(models):
                 listed = await drex.model(model)
                 if fn == "decide_image" and not listed.reads_images:
-                    raise FatalError(f"{function}: {model} does not read images; use an image model such as drex-max")
+                    raise FatalError(
+                        f"{function}: {model} does not read images; use an image model such as drex-latest"
+                    )
     except TimeoutError:
         raise FatalError(f"{function}: could not check the model in the batch's {deadline_seconds:g} s") from None
 

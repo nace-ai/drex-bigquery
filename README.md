@@ -59,7 +59,7 @@ In a new directory, save this as `main.tf`. Terraform downloads the module from 
 
 ```hcl
 module "drex" {
-  source = "git::https://github.com/nace-ai/drex-bigquery.git//terraform?ref=v0.1.0"
+  source = "git::https://github.com/nace-ai/drex-bigquery.git//terraform?ref=v0.1.1"
 
   project_id     = "PROJECT_ID"
   region         = "us-central1" # in the dataset's location
@@ -132,7 +132,9 @@ for the connection's service account.
 ## Configuration and behavior
 
 The model defaults to `drex-v2.0`, or `drex-max` for images, both retired ids that Drex answers with `drex-max-v1.2`;
-name `drex-latest` for text. Every argument is required; use NULL for defaults.
+name `drex-latest` (an alias for `drex-max-v2`, which reads images) for text and images. `drex-max` and
+`drex-max-v1.1` are retired ids that Drex answers with `drex-max-v1.2`. Every argument is required; use NULL for
+defaults.
 The module defaults to one instance, one batch per instance and eight requests in flight per batch, with
 50 text rows or one image row per batch. Raising all three concurrency settings multiplies requests in flight.
 
